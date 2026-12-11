@@ -1,0 +1,25 @@
+{
+  "name": "claude-trading-risk-skills",
+  "description": "Free Claude Code skills for trading and portfolio risk: VaR and Expected Shortfall, VaR backtesting with the Basel traffic light, volatility and correlation, drawdowns and position sizing, stress testing, and pre-trade risk controls and kill switches.",
+  "owner": {
+    "name": "Viprasol Tech",
+    "url": "https://viprasol.com"
+  },
+  "plugins": [
+    {
+      "name": "risk-desk",
+      "source": "./plugins/risk-desk",
+      "description": "6 skills: var-es, var-backtesting, volatility-correlation, drawdown-sizing, stress-testing and risk-controls, with a tested VaR/ES calculator and backtester and a drawdown analyser.",
+      "category": "finance",
+      "tags": [
+        "risk-management",
+        "value-at-risk",
+        "expected-shortfall",
+        "drawdown",
+        "stress-testing",
+        "algorithmic-trading",
+        "kill-switch"
+      ]
+    }
+  ]
+}
