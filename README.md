@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude Trading Risk Skills: VaR, ES, drawdowns, stress tests and kill switches." width="100%">
 
-### Claude Code skills for trading and portfolio risk
+# Claude Trading Risk Skills: VaR, Drawdown and Stress Tests
+
+Claude Code skills for trading and portfolio risk.
 
 **VaR and Expected Shortfall · VaR backtests and the Basel traffic light · volatility and correlation · drawdowns and sizing · stress tests · pre-trade controls and kill switches**<br>
 Know what you can lose before the market tells you, and prove your risk model works.
@@ -13,7 +15,7 @@ Know what you can lose before the market tells you, and prove your risk model wo
 [![Skills](https://img.shields.io/badge/skills-6-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-trading-risk-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-trading-risk-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -64,7 +66,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`, replacing
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-trading-risk-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`, replacing
 any existing skills with the same names)
 
 ```bash
@@ -142,6 +152,30 @@ P(trailing (from the running peak) drawdown of 10.0% within 60 periods, starting
 note: daily-loss rules are not modelled; check them separately
 note: resampling assumes the future looks like this history; stress-test separately
 ```
+
+## ❓ Questions people ask
+
+### Why does my VaR backtest fail the Kupiec test with zero exceptions?
+
+With 250 days at 99%, only 1 to 6 exceptions pass the Kupiec test. Zero also fails, because the model is too conservative. The test also has little power at 250 days: it cannot reliably tell a 99% model from a 98% one.
+[More on this](plugins/risk-desk/skills/var-backtesting/SKILL.md)
+
+### When does FRTB take effect in the EU, UK and US?
+
+As of December 2026, the EU applies FRTB from 1 January 2027 with relief to end-2029. UK internal models start 1 January 2028. The US re-proposed its rules in March 2026 and has no final rule. RBI's market-risk Directions take effect 1 April 2027 on a simplified standardised approach.
+[More on this](plugins/risk-desk/skills/var-es/SKILL.md)
+
+### How many VaR exceptions put a bank in the Basel red zone?
+
+Counting exceptions over the last 250 days at 99%, 0 to 4 is green, 5 to 9 is yellow (amber under FRTB), and 10 or more is red. In 1996 a red zone raised the multiplier automatically from 3 to 4. Under FRTB the red multiplier is 2.00.
+[More on this](plugins/risk-desk/skills/var-backtesting/SKILL.md)
+
+### Should a trading bot's message throttle ever block order cancels?
+
+No. A message throttle must never reject a cancel request. Per FIA best practices, local order-by-order pre-trade controls are the primary defence against erroneous orders, with credit limits as a backstop. The kill switch disables all trading for the account, allows only risk-reducing orders after it, and needs a human to re-enable trading.
+[More on this](plugins/risk-desk/skills/risk-controls/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
