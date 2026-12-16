@@ -1,7 +1,7 @@
 {
   "name": "risk-desk",
   "displayName": "Risk Desk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Claude Code skills for trading and portfolio risk: historical, parametric, Cornish-Fisher and EWMA VaR and Expected Shortfall (FRTB 97.5%), VaR backtests (Kupiec, Christoffersen, Basel traffic light), EWMA and GARCH volatility and shrunk correlations, drawdowns, Kelly and volatility targeting, historical and reverse stress tests, and pre-trade controls and kill switches (SEC Rule 15c3-5, MiFID II RTS 6, SEBI).",
   "author": {
     "name": "Viprasol Tech",

@@ -4,6 +4,11 @@ All notable changes are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-16
+
+### Fixed
+- Skill headers that were not valid YAML, so strict readers could skip the skill; the tests now check this.
+
 ## [1.0.0] - 2026-12-11
 
 ### Added
