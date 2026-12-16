@@ -169,6 +169,7 @@ Corrections that cite BCBS documents, papers or rule text are the most
 valuable contribution. See [CONTRIBUTING.md](CONTRIBUTING.md) and run
 `python tests/validate_repo.py` before opening a PR. More free Claude Code
 packs from Viprasol:
+[claude-youtube-analytics-skills](https://github.com/Viprasol-Tech/claude-youtube-analytics-skills) ·
 [claude-mt5-skills](https://github.com/Viprasol-Tech/claude-mt5-skills) ·
 [claude-execution-tca-skills](https://github.com/Viprasol-Tech/claude-execution-tca-skills) ·
 [claude-backtesting-skills](https://github.com/Viprasol-Tech/claude-backtesting-skills) ·
